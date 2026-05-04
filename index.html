@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Weddings | Capture Your Forever</title>
+    <style>
+        :root {
+            --gold: #c8a96e;
+            --gold-light: #e0d0b0;
+            --gold-dark: #a6843c;
+            --cream: #faf7f2;
+            --charcoal: #2c2420;
+            --charcoal-light: #3d3530;
+            --white: #ffffff;
+            --soft-pink: #f3e8e4;
+            --dusty-rose: #c4a0a0;
+            --sage: #b0b8a8;
+            --text: #3a3230;
+            --text-light: #6b5f5a;
+            --shadow-sm: 0 2px 8px rgba(44, 36, 32, 0.06);
+            --shadow-md: 0 4px 20px rgba(44, 36, 32, 0.1);
+            --shadow-lg: 0 8px 40px rgba(44, 36, 32, 0.15);
+            --shadow-xl: 0 16px 60px rgba(44, 36, 32, 0.2);
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 247, 242, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(200, 169, 110, 0.2);
+            transition: var(--transition);
+            padding: 0 2rem;
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+            background: rgba(250, 247, 242, 0.95);
+        }
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 75px;
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        .nav-links a:hover {
+            color: var(--gold-dark);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .cart-icon-btn {
+            position: relative;
+            background: var(--charcoal);
+            color: #fff;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-icon-btn:hover {
+            background: var(--gold-dark);
+            transform: scale(1.05);
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e05555;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--cream);
+            transition: var(--transition);
+        }
+        .cart-count.bump {
+            animation: bump 0.35s ease;
+        }
+        @keyframes bump {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.4);
+            }
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.6rem;
+            color: var(--charcoal);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(160deg, #faf7f2 0%, #f3e8e4 35%, #e8ddd5 70%, #faf7f2 100%);
+            overflow: hidden;
+            padding: 120px 2rem 80px;
+        }
+        .hero-bg-ornament {
+            position: absolute;
+            top: -120px;
+            right: -80px;
+            width: 500px;
+            height: 500px;
+            border: 2px solid rgba(200, 169, 110, 0.25);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-bg-ornament2 {
+            position: absolute;
+            bottom: -100px;
+            left: -60px;
+            width: 350px;
+            height: 350px;
+            border: 2px solid rgba(200, 169, 110, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-bg-dots {
+            position: absolute;
+            top: 15%;
+            left: 8%;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 18px;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        .hero-bg-dots span {
+            width: 5px;
+            height: 5px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+        .hero-content {
+            text-align: center;
+            max-width: 750px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-tag {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            background: rgba(200, 169, 110, 0.12);
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            letter-spacing: -1px;
+        }
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-dark);
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+            font-family: var(--font-body);
+        }
+        .btn-primary {
+            background: var(--charcoal);
+            color: #fff;
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--charcoal);
+            border: 2px solid var(--charcoal);
+            margin-left: 12px;
+        }
+        .btn-outline:hover {
+            background: var(--charcoal);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: floatDown 2s ease-in-out infinite;
+            color: var(--gold-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 2;
+        }
+        @keyframes floatDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(12px);
+            }
+        }
+
+        /* ========== SECTIONS GENERAL ========== */
+        .section {
+            padding: 100px 2rem;
+        }
+        .section-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--charcoal);
+            letter-spacing: -0.5px;
+            margin-bottom: 0.8rem;
+        }
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ========== PORTFOLIO ========== */
+        .portfolio-section {
+            background: var(--white);
+        }
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2.5rem;
+        }
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1.5px solid #e0d8d0;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            color: var(--text);
+            font-family: var(--font-body);
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--charcoal);
+            color: #fff;
+            border-color: var(--charcoal);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .portfolio-item {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/5;
+            group: true;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .portfolio-item:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.06);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(44, 36, 32, 0.75) 0%, rgba(44, 36, 32, 0.1) 60%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-overlay span {
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(20, 16, 12, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-xl);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: #fff;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+        .lightbox-close:hover {
+            color: var(--gold);
+        }
+
+        /* ========== PACKAGES / PRODUCTS ========== */
+        .packages-section {
+            background: var(--cream);
+        }
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+        .package-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .package-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+            border-color: rgba(200, 169, 110, 0.4);
+        }
+        .package-card.featured {
+            border: 2px solid var(--gold);
+            box-shadow: var(--shadow-md);
+        }
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--gold-dark);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 40px;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+        .package-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        .package-name {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+        .package-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            margin-bottom: 1.2rem;
+            font-family: var(--font-heading);
+        }
+        .package-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+        .package-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 1.8rem;
+        }
+        .package-features li {
+            padding: 7px 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-bottom: 1px solid #f0ece8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .package-features li::before {
+            content: '✓';
+            color: var(--gold-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .btn-add-cart {
+            width: 100%;
+            padding: 13px;
+            border-radius: 50px;
+            background: var(--charcoal);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            letter-spacing: 0.5px;
+        }
+        .btn-add-cart:hover {
+            background: var(--gold-dark);
+            transform: scale(1.02);
+        }
+        .btn-add-cart.added {
+            background: #4a8c5c;
+            animation: pulse 0.5s ease;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        /* ========== CART SIDEBAR ========== */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 16, 12, 0.6);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .cart-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: 440px;
+            max-width: 92vw;
+            height: 100vh;
+            background: #fff;
+            z-index: 2001;
+            box-shadow: var(--shadow-xl);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+        }
+        .cart-sidebar.active {
+            right: 0;
+        }
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--charcoal);
+        }
+        .cart-close {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-close:hover {
+            background: #f5f0eb;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+        .cart-empty .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0ece8;
+            align-items: center;
+        }
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            background: #f5f0eb;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+        .cart-item-info p {
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            font-weight: 600;
+        }
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #c55;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 6px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        .cart-item-remove:hover {
+            background: #fef0f0;
+        }
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            background: #fafaf8;
+            border-radius: 0 0 var(--radius-lg) 0;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+        .cart-total span:last-child {
+            color: var(--gold-dark);
+        }
+        .btn-checkout {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            background: var(--charcoal);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            letter-spacing: 0.5px;
+        }
+        .btn-checkout:hover {
+            background: var(--gold-dark);
+        }
+        .btn-checkout:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* ========== CHECKOUT MODAL ========== */
+        .checkout-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 16, 12, 0.7);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 1rem;
+        }
+        .checkout-modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .checkout-modal {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            max-width: 550px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+        .checkout-modal h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--text);
+            letter-spacing: 0.3px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e0d8d0;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: #fafaf8;
+            color: var(--text);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(200, 169, 110, 0.12);
+            background: #fff;
+        }
+        .btn-submit-order {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            background: var(--gold-dark);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+        }
+        .btn-submit-order:hover {
+            background: #8a6e30;
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-cancel-order {
+            width: 100%;
+            padding: 12px;
+            border-radius: 50px;
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid #e0d8d0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+            margin-top: 8px;
+        }
+        .btn-cancel-order:hover {
+            background: #f5f0eb;
+        }
+        .order-summary-mini {
+            background: #faf8f4;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        .order-summary-mini strong {
+            color: var(--gold-dark);
+        }
+
+        /* ========== WHATSAPP FLOAT ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 1500;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            animation: gentlePulse 2.5s ease-in-out infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 32px rgba(37, 211, 102, 0.55);
+            animation: none;
+        }
+        @keyframes gentlePulse {
+            0%,
+            100% {
+                box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 6px 36px rgba(37, 211, 102, 0.7);
+            }
+        }
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 68px;
+            background: #fff;
+            color: var(--text);
+            padding: 10px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: var(--shadow-md);
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--charcoal);
+            color: #c5bfb8;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+        .footer-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        .footer p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--charcoal);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 4000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-8px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                right: 0;
+                background: rgba(250, 247, 242, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 1.5rem 2rem;
+                gap: 1.2rem;
+                border-bottom: 1px solid rgba(200, 169, 110, 0.2);
+                box-shadow: var(--shadow-md);
+                z-index: 999;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-sidebar {
+                width: 100%;
+                max-width: 100vw;
+                right: -100vw;
+                border-radius: 0;
+            }
+            .cart-sidebar.active {
+                right: 0;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 16px;
+                font-size: 1.4rem;
+            }
+            .checkout-modal {
+                padding: 1.8rem 1.2rem;
+                border-radius: var(--radius);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">✦</span> Lumina
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="cart-icon-btn" id="cartOpenBtn" aria-label="Open cart">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="home">
+        <div class="hero-bg-ornament"></div>
+        <div class="hero-bg-ornament2"></div>
+        <div class="hero-bg-dots">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hero-content">
+            <span class="hero-tag">✨ Wedding Photography</span>
+            <h1 class="hero-title">Where <em>Love Stories</em> Become Timeless Art</h1>
+            <p class="hero-subtitle">Capturing the authentic, emotional, and breathtaking moments of your most cherished day — with an editorial touch.</p>
+            <a href="#packages" class="btn btn-primary">View Packages</a>
+            <a href="#portfolio" class="btn btn-outline">Explore Portfolio</a>
+        </div>
+        <div class="hero-scroll-indicator" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">↓</div>
+    </section>
+
+    <!-- ==================== PORTFOLIO ==================== -->
+    <section class="section portfolio-section" id="portfolio">
+        <div class="section-inner">
+            <div class="section-header">
+                <p class="section-tag">Our Work</p>
+                <h2 class="section-title">The Portfolio</h2>
+                <p class="section-subtitle">A curated gallery of love stories we've had the honor to document.</p>
+            </div>
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ceremony">Ceremony</button>
+                <button class="filter-btn" data-filter="portrait">Portraits</button>
+                <button class="filter-btn" data-filter="details">Details</button>
+                <button class="filter-btn" data-filter="reception">Reception</button>
+            </div>
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Portfolio items will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img src="" alt="Portfolio Image" id="lightboxImg">
+    </div>
+
+    <!-- ==================== PACKAGES / PRODUCTS ==================== -->
+    <section class="section packages-section" id="packages">
+        <div class="section-inner">
+            <div class="section-header">
+                <p class="section-tag">Investment</p>
+                <h2 class="section-title">Wedding Packages</h2>
+                <p class="section-subtitle">Thoughtfully crafted packages designed to preserve every beautiful detail.</p>
+            </div>
+            <div class="packages-grid" id="packagesGrid">
+                <!-- Packages injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CART SIDEBAR ==================== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close" id="cartCloseBtn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="empty-icon">📸</div>
+                <p>Your cart is empty.<br>Add a package to get started!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="btn-checkout" id="btnCheckout" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div class="checkout-modal-overlay" id="checkoutModalOverlay">
+        <div class="checkout-modal">
+            <h3>📋 Complete Your Booking</h3>
+            <div class="order-summary-mini" id="orderSummaryMini"></div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="clientName">Full Name *</label>
+                    <input type="text" id="clientName" placeholder="Jane & John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientEmail">Email Address *</label>
+                    <input type="email" id="clientEmail" placeholder="couple@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Phone Number *</label>
+                    <input type="tel" id="clientPhone" placeholder="+1 234 567 890" required>
+                </div>
+                <div class="form-group">
+                    <label for="weddingDate">Wedding Date *</label>
+                    <input type="date" id="weddingDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="weddingVenue">Venue / Location</label>
+                    <input type="text" id="weddingVenue" placeholder="The Grand Ballroom, City">
+                </div>
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests</label>
+                    <textarea id="specialRequests" rows="3" placeholder="Any specific shots or requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit-order">✨ Confirm & Send via WhatsApp</button>
+                <button type="button" class="btn-cancel-order" id="btnCancelOrder">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== WHATSAPP FLOAT ==================== -->
+    <a href="https://wa.me/923352571915" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <span class="whatsapp-tooltip">Chat with us!</span>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">Lumina Weddings</div>
+            <p>Capturing timeless love stories with artistry & heart.</p>
+            <p>📞 <a href="https://wa.me/923352571915" target="_blank" rel="noopener">+92 335 2571915</a></p>
+            <p>📧 hello@luminaweddings.com</p>
+            <p style="margin-top:1rem;font-size:0.8rem;">&copy; 2026 Lumina Weddings. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // ============ PORTFOLIO DATA ============
+            const portfolioImages = [
+                { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=750&fit=crop',
+                    category: 'ceremony', title: 'Golden Hour Vows' },
+                { src: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&h=750&fit=crop',
+                    category: 'portrait', title: 'Elegant Embrace' },
+                { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&h=750&fit=crop',
+                    category: 'ceremony', title: 'Aisle of Dreams' },
+                { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=750&fit=crop',
+                    category: 'details', title: 'Ring & Promise' },
+                { src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&h=750&fit=crop',
+                    category: 'details', title: 'Floral Symphony' },
+                { src: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=600&h=750&fit=crop',
+                    category: 'portrait', title: 'Stolen Glances' },
+                { src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&h=750&fit=crop',
+                    category: 'reception', title: 'First Dance Magic' },
+                { src: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=750&fit=crop',
+                    category: 'reception', title: 'Celebration Lights' },
+                { src: 'https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?w=600&h=750&fit=crop',
+                    category: 'ceremony', title: 'Sacred Moments' },
+                { src: 'https://images.unsplash.com/photo-1546032996-6dfacbacbf3f?w=600&h=750&fit=crop',
+                    category: 'portrait', title: 'Timeless Love' },
+                { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&h=750&fit=crop',
+                    category: 'details', title: 'Table Elegance' },
+                { src: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=600&h=750&fit=crop',
+                    category: 'reception', title: 'Joyful Toast' },
+            ];
+
+            // ============ PACKAGES DATA ============
+            const packages = [
+                {
+                    id: 'pkg1',
+                    name: 'Essence Collection',
+                    price: 1800,
+                    icon: '🌿',
+                    featured: false,
+                    features: [
+                        '6 Hours Coverage',
+                        '1 Photographer',
+                        '300+ Edited Images',
+                        'Online Gallery',
+                        'Print Release',
+                        'Engagement Session',
+                    ],
+                    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=200&h=200&fit=crop'
+                },
+                {
+                    id: 'pkg2',
+                    name: 'Lumina Signature',
+                    price: 3200,
+                    icon: '✨',
+                    featured: true,
+                    badge: 'Most Popular',
+                    features: [
+                        '10 Hours Coverage',
+                        '2 Photographers',
+                        '600+ Edited Images',
+                        'Online Gallery + USB',
+                        'Print Release',
+                        'Engagement Session',
+                        'Wedding Album (30 pages)',
+                        'Drone Coverage',
+                    ],
+                    image: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=200&h=200&fit=crop'
+                },
+                {
+                    id: 'pkg3',
+                    name: 'Eternal Legacy',
+                    price: 5500,
+                    icon: '👑',
+                    featured: false,
+                    features: [
+                        'Full Day Coverage (14 hrs)',
+                        '3 Photographers + Assistant',
+                        '1000+ Edited Images',
+                        'Online Gallery + USB + Cloud',
+                        'Print Release',
+                        'Engagement + Pre-Wedding',
+                        'Luxury Wedding Album (50 pages)',
+                        'Drone + Video Highlights',
+                        'Same-Day Edit Slideshow',
+                    ],
+                    image: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=200&h=200&fit=crop'
+                },
+                {
+                    id: 'pkg4',
+                    name: 'Engagement Exclusive',
+                    price: 750,
+                    icon: '💍',
+                    featured: false,
+                    features: [
+                        '2 Hours Coverage',
+                        '1 Photographer',
+                        '80+ Edited Images',
+                        'Online Gallery',
+                        'Print Release',
+                        '2 Outfit Changes',
+                    ],
+                    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=200&h=200&fit=crop'
+                },
+                {
+                    id: 'pkg5',
+                    name: 'Pre-Wedding Story',
+                    price: 1100,
+                    icon: '📖',
+                    featured: false,
+                    features: [
+                        '4 Hours Coverage',
+                        '1 Photographer',
+                        '150+ Edited Images',
+                        'Online Gallery',
+                        'Print Release',
+                        'Location Scouting',
+                        'Styling Consultation',
+                    ],
+                    image: 'https://images.unsplash.com/photo-1546032996-6dfacbacbf3f?w=200&h=200&fit=crop'
+                },
+                {
+                    id: 'pkg6',
+                    name: 'Deluxe Album Add-On',
+                    price: 400,
+                    icon: '📚',
+                    featured: false,
+                    features: [
+                        'Premium Leather Album',
+                        '40 Pages (20 spreads)',
+                        'Layflat Design',
+                        'Custom Engraving',
+                        'Linen Presentation Box',
+                        'Digital Proofing',
+                    ],
+                    image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=200&h=200&fit=crop'
+                },
+            ];
+
+            // ============ STATE ============
+            let cart = [];
+            let currentFilter = 'all';
+
+            // ============ DOM REFS ============
+            const portfolioGrid = document.getElementById('portfolioGrid');
+            const packagesGrid = document.getElementById('packagesGrid');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartItems = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            const btnCheckout = document.getElementById('btnCheckout');
+            const checkoutModalOverlay = document.getElementById('checkoutModalOverlay');
+            const orderSummaryMini = document.getElementById('orderSummaryMini');
+            const checkoutForm = document.getElementById('checkoutForm');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const toast = document.getElementById('toast');
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.getElementById('navLinks');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+            // ============ RENDER PORTFOLIO ============
+            function renderPortfolio(filter = 'all') {
+                currentFilter = filter;
+                const filtered = filter === 'all' ? portfolioImages : portfolioImages.filter(img => img
+                    .category === filter);
+                portfolioGrid.innerHTML = filtered.map(img => `
+                    <div class="portfolio-item" data-category="${img.category}" onclick="window._openLightbox('${img.src}')">
+                        <img src="${img.src}" alt="${img.title}" loading="lazy">
+                        <div class="portfolio-overlay">
+                            <span>${img.title}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            window._openLightbox = function(src) {
+                lightboxImg.src = src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            // ============ RENDER PACKAGES ============
+            function renderPackages() {
+                packagesGrid.innerHTML = packages.map(pkg => `
+                    <div class="package-card ${pkg.featured ? 'featured' : ''}">
+                        ${pkg.badge ? `<span class="package-badge">${pkg.badge}</span>` : ''}
+                        <div class="package-icon">${pkg.icon}</div>
+                        <h3 class="package-name">${pkg.name}</h3>
+                        <p class="package-price">$${pkg.price.toLocaleString()} <span>USD</span></p>
+                        <ul class="package-features">
+                            ${pkg.features.map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                        <button class="btn-add-cart" data-id="${pkg.id}" data-name="${pkg.name}" data-price="${pkg.price}" data-image="${pkg.image}">
+                            Add to Cart
+                        </button>
+                    </div>
+                `).join('');
+
+                // Attach event listeners
+                document.querySelectorAll('.btn-add-cart').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        const name = this.dataset.name;
+                        const price = parseFloat(this.dataset.price);
+                        const image = this.dataset.image;
+                        addToCart(id, name, price, image, this);
+                    });
+                });
+            }
+
+            // ============ CART FUNCTIONS ============
+            function addToCart(id, name, price, image, buttonEl) {
+                const existing = cart.find(item => item.id === id);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ id, name, price, image, quantity: 1 });
+                }
+                updateCartUI();
+                if (buttonEl) {
+                    buttonEl.textContent = '✓ Added!';
+                    buttonEl.classList.add('added');
+                    setTimeout(() => {
+                        buttonEl.textContent = 'Add to Cart';
+                        buttonEl.classList.remove('added');
+                    }, 1800);
+                }
+                // Bump cart count
+                cartCount.classList.remove('bump');
+                void cartCount.offsetWidth;
+                cartCount.classList.add('bump');
+                showToast(`${name} added to cart!`);
+            }
+
+            function removeFromCart(id) {
+                cart = cart.filter(item => item.id !== id);
+                updateCartUI();
+            }
+
+            function updateCartUI() {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartCount.textContent = totalItems;
+                cartTotal.textContent = '$' + totalPrice.toLocaleString();
+                btnCheckout.disabled = cart.length === 0;
+
+                if (cart.length === 0) {
+                    cartItems.innerHTML = `
+                        <div class="cart-empty">
+                            <div class="empty-icon">📸</div>
+                            <p>Your cart is empty.<br>Add a package to get started!</p>
+                        </div>`;
+                } else {
+                    cartItems.innerHTML = cart.map(item => `
+                        <div class="cart-item">
+                            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                            <div class="cart-item-info">
+                                <h4>${item.name}</h4>
+                                <p>$${(item.price * item.quantity).toLocaleString()} ${item.quantity > 1 ? `(${item.quantity}x $${item.price.toLocaleString()})` : ''}</p>
+                            </div>
+                            <button class="cart-item-remove" data-id="${item.id}" title="Remove">🗑️</button>
+                        </div>
+                    `).join('');
+
+                    document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            removeFromCart(this.dataset.id);
+                        });
+                    });
+                }
+            }
+
+            function openCart() {
+                cartSidebar.classList.add('active');
+                cartOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeCart() {
+                cartSidebar.classList.remove('active');
+                cartOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // ============ CHECKOUT ============
+            function openCheckout() {
+                if (cart.length === 0) return;
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                orderSummaryMini.innerHTML = `
+                    <strong>Order Summary:</strong><br>
+                    ${cart.map(item => `• ${item.name} ${item.quantity > 1 ? '(x' + item.quantity + ')' : ''} — $${(item.price * item.quantity).toLocaleString()}`).join('<br>')}
+                    <br><strong>Total: $${totalPrice.toLocaleString()}</strong>
+                `;
+                checkoutModalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                closeCart();
+            }
+
+            function closeCheckout() {
+                checkoutModalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                checkoutForm.reset();
+            }
+
+            checkoutForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const clientName = document.getElementById('clientName').value.trim();
+                const clientEmail = document.getElementById('clientEmail').value.trim();
+                const clientPhone = document.getElementById('clientPhone').value.trim();
+                const weddingDate = document.getElementById('weddingDate').value;
+                const weddingVenue = document.getElementById('weddingVenue').value.trim();
+                const specialRequests = document.getElementById('specialRequests').value.trim();
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+                // Build WhatsApp message
+                let message = `🌟 *New Wedding Booking Request* 🌟\n\n`;
+                message += `👰 *Client:* ${clientName}\n`;
+                message += `📧 *Email:* ${clientEmail}\n`;
+                message += `📞 *Phone:* ${clientPhone}\n`;
+                message += `📅 *Wedding Date:* ${weddingDate}\n`;
+                message += `📍 *Venue:* ${weddingVenue || 'N/A'}\n\n`;
+                message += `📦 *Packages Selected:*\n`;
+                cart.forEach(item => {
+                    message +=
+                        `  • ${item.name} ${item.quantity > 1 ? '(x' + item.quantity + ')' : ''} — $${(item.price * item.quantity).toLocaleString()}\n`;
+                });
+                message += `\n💰 *Total:* $${totalPrice.toLocaleString()}\n`;
+                if (specialRequests) {
+                    message += `\n📝 *Special Requests:* ${specialRequests}\n`;
+                }
+                message += `\n✨ _Sent via Lumina Weddings Booking System_`;
+
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL =
+                    `https://wa.me/923352571915?text=${encodedMessage}`;
+
+                // Clear cart
+                cart = [];
+                updateCartUI();
+                closeCheckout();
+                showToast('Booking sent via WhatsApp! 📲');
+
+                // Open WhatsApp in new tab
+                setTimeout(() => {
+                    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+                }, 400);
+            });
+
+            // ============ TOAST ============
+            let toastTimeout;
+
+            function showToast(msg) {
+                clearTimeout(toastTimeout);
+                toast.textContent = msg;
+                toast.classList.add('show');
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2500);
+            }
+
+            // ============ EVENT LISTENERS ============
+            // Cart open/close
+            document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+            document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+
+            // Checkout
+            btnCheckout.addEventListener('click', openCheckout);
+            document.getElementById('btnCancelOrder').addEventListener('click', closeCheckout);
+            checkoutModalOverlay.addEventListener('click', function(e) {
+                if (e.target === checkoutModalOverlay) closeCheckout();
+            });
+
+            // Lightbox
+            document.getElementById('lightboxClose').addEventListener('click', function() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox || e.target === lightboxImg) {
+                    lightbox.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Portfolio filters
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList
+                        .remove('active'));
+                    this.classList.add('active');
+                    renderPortfolio(this.dataset.filter);
+                });
+            });
+
+            // Mobile menu
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('mobile-open');
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('mobile-open');
+                });
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (checkoutModalOverlay.classList.contains('active')) {
+                        closeCheckout();
+                    } else if (cartSidebar.classList.contains('active')) {
+                        closeCart();
+                    } else if (lightbox.classList.contains('active')) {
+                        lightbox.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+
+            // ============ INIT ============
+            renderPortfolio();
+            renderPackages();
+            updateCartUI();
+
+            console.log('✨ Lumina Weddings — Website Ready');
+            console.log('📸 Portfolio:', portfolioImages.length, 'images loaded');
+            console.log('📦 Packages:', packages.length, 'packages available');
+            console.log('💬 WhatsApp:', '+92 335 2571915');
+            console.log('🛒 Cart system active — Try adding a package!');
+        })();
+    </script>
+</body>
+</html>
